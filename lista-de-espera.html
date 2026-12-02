@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pase prioritario · Viajes 2027 · WO Travel Club</title>
+<meta name="description" content="Entra a la lista prioritaria de WO Travel Club y recibe precios y fechas de los viajes 2027 antes del lanzamiento público.">
+<meta property="og:title" content="Pase prioritario · Viajes 2027 · WO Travel Club">
+<meta property="og:description" content="Recibe los precios antes que nadie. Grupos pequeños, cupos limitados.">
+<meta property="og:image" content="https://wo-travelclub.github.io/img/viajes/grupo.jpg">
+<meta name="theme-color" content="#7109B6">
+<link rel="preload" href="img/viajes/grupo.jpg" as="image">
+<style>
+@font-face{font-family:"Aquavit";src:url("fonts/Aquavit.otf") format("opentype");font-weight:500;font-display:swap}
+@font-face{font-family:"Calendula";src:url("fonts/Calendula.otf") format("opentype");font-weight:400;font-display:swap}
+:root{
+  --violet:#7109B6; --violet-deep:#3D0466; --yellow:#F2EA99; --tofu:#EBEBD7; --paper:#F6F6EC;
+  --orange:#FF6C3F; --ink:#2A1440; --muted:#6B5C7A; --line:rgba(113,9,182,.16);
+  --display:"Aquavit","Arial Narrow",sans-serif; --body:"Calendula",Georgia,serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--tofu);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100dvh}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font:inherit;color:inherit}
+a{color:inherit}
+.screen{min-height:100vh;min-height:100dvh;display:none}
+.screen.active{display:flex}
+.fade{animation:fade .5s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ============ PORTADA ============ */
+#intro{position:relative;color:var(--tofu);background:#25033F}
+.intro-photo{position:absolute;inset:0 0 34% 0;background:url("img/viajes/grupo.jpg") center 78%/cover no-repeat;transform-origin:center bottom;transform:scale(1.04);animation:kb 14s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.intro-photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(61,4,102,.92) 0%,rgba(113,9,182,.5) 32%,rgba(113,9,182,0) 52%,rgba(37,3,63,0) 78%,#25033F 100%)}
+.intro-in{position:relative;z-index:1;width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;
+  padding:max(22px,env(safe-area-inset-top)) 24px max(22px,env(safe-area-inset-bottom));min-height:100dvh}
+.intro-top{display:flex;justify-content:space-between;align-items:center}
+.logo{width:74px;display:block}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--yellow);background:rgba(37,3,63,.35);
+  border:1px solid rgba(242,234,153,.35);padding:7px 12px;border-radius:99px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.intro-head{margin-top:26px}
+.intro-title{font-family:var(--display);font-weight:500;font-size:clamp(50px,14vw,84px);line-height:.92;letter-spacing:-.015em;
+  text-shadow:0 2px 24px rgba(37,3,63,.45)}
+.intro-title em{display:block;font-family:var(--body);font-style:italic;font-weight:400;color:var(--yellow);font-size:.56em;line-height:1.15;margin-top:8px;letter-spacing:0}
+.intro-bottom{margin-top:auto}
+.intro-copy{font-size:18px;line-height:1.45;color:rgba(235,235,215,.95);text-shadow:0 1px 12px rgba(0,0,0,.4);max-width:420px}
+.proof{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.proof span{font-size:14px;padding:7px 12px;border-radius:99px;background:rgba(235,235,215,.14);border:1px solid rgba(235,235,215,.25);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.proof b{font-family:var(--display);font-weight:500;color:var(--yellow);margin-right:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-size:20px;letter-spacing:.01em;
+  border-radius:999px;padding:18px 28px;text-decoration:none;text-align:center;transition:transform .15s,opacity .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-yellow{background:var(--yellow);color:var(--violet);box-shadow:0 12px 34px -12px rgba(0,0,0,.6)}
+.btn-violet{background:var(--violet);color:var(--tofu)}
+.btn-ghost{border:2px solid rgba(235,235,215,.4);color:var(--tofu)}
+.btn[disabled]{opacity:.32;pointer-events:none}
+.btn svg{width:20px;height:20px}
+.intro-cta{margin-top:22px}
+.intro-cta .btn{width:100%}
+.fine{font-size:14px;color:rgba(235,235,215,.7);text-align:center;margin-top:10px}
+
+/* ============ FORMULARIO ============ */
+#form{flex-direction:column;background:var(--tofu)}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(235,235,215,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:max(12px,env(safe-area-inset-top)) 18px 10px}
+.topbar-in{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.back{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--violet);flex:none}
+.back:hover{background:rgba(113,9,182,.08)}
+.back svg{width:22px;height:22px}
+.progress{flex:1;display:flex;gap:5px}
+.progress i{flex:1;height:5px;border-radius:9px;background:rgba(113,9,182,.14);overflow:hidden;position:relative}
+.progress i::after{content:"";position:absolute;inset:0;background:var(--violet);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.progress i.on::after{transform:scaleX(1)}
+.mini-logo{width:34px;flex:none;opacity:.9}
+
+.steps{flex:1;width:100%;max-width:600px;margin:0 auto;padding:16px 22px 0;display:flex;flex-direction:column}
+.step{display:none;flex-direction:column;flex:1}
+.step.active{display:flex;animation:fade .42s var(--ease)}
+.eyebrow{font-size:15px;color:var(--violet);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--orange)}
+.q{font-family:var(--display);font-weight:500;color:var(--violet);font-size:clamp(34px,9vw,48px);line-height:1;letter-spacing:-.008em}
+.q em{font-family:var(--body);font-style:italic;font-weight:400}
+.hint{font-size:17px;line-height:1.4;color:var(--muted);margin-top:10px}
+
+/* tarjetas de viaje con foto */
+.trips{display:grid;gap:12px;margin-top:22px}
+.trip{position:relative;display:block;width:100%;height:132px;border-radius:20px;overflow:hidden;text-align:left;color:var(--tofu);
+  background:var(--violet) center/cover no-repeat;isolation:isolate;transition:transform .2s var(--ease),box-shadow .25s;
+  box-shadow:0 0 0 0 var(--violet)}
+.trip::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(37,3,63,.82) 0%,rgba(37,3,63,.45) 55%,rgba(37,3,63,.05) 100%);transition:background .25s}
+.trip:active{transform:scale(.98)}
+.trip .in{position:absolute;inset:0;padding:16px 18px;display:flex;flex-direction:column}
+.trip .when{align-self:flex-start;font-size:13px;letter-spacing:.02em;padding:5px 10px;border-radius:99px;background:rgba(235,235,215,.18);
+  border:1px solid rgba(235,235,215,.3);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.trip .name{font-family:var(--display);font-size:30px;line-height:1;margin-top:auto;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.trip .tag{font-style:italic;font-size:16px;color:rgba(235,235,215,.9);margin-top:4px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.trip .check{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:2px solid rgba(235,235,215,.75);
+  display:grid;place-items:center;background:rgba(37,3,63,.25);transition:all .25s var(--ease)}
+.trip .check svg{width:16px;height:16px;opacity:0;transform:scale(.4);transition:all .25s var(--ease)}
+.trip[aria-pressed="true"]{box-shadow:0 0 0 3px var(--tofu),0 0 0 6px var(--violet)}
+.trip[aria-pressed="true"]::before{background:linear-gradient(90deg,rgba(113,9,182,.88) 0%,rgba(113,9,182,.5) 60%,rgba(113,9,182,.15) 100%)}
+.trip[aria-pressed="true"] .check{background:var(--yellow);border-color:var(--yellow)}
+.trip[aria-pressed="true"] .check svg{opacity:1;transform:none}
+.trip[aria-pressed="true"] .name{color:var(--yellow)}
+.trip.nophoto{background:var(--violet)}
+.trip.nophoto::before{background:
+  radial-gradient(120% 140% at 100% 0%,rgba(242,234,153,.28) 0%,rgba(242,234,153,0) 45%),
+  repeating-linear-gradient(-35deg,rgba(235,235,215,.06) 0 2px,transparent 2px 14px)}
+.trip.nophoto[aria-pressed="true"]::before{background:radial-gradient(120% 140% at 100% 0%,rgba(242,234,153,.4) 0%,rgba(242,234,153,0) 50%)}
+.trip .new{position:absolute;top:16px;left:auto;right:58px;font-size:13px;color:var(--violet);background:var(--yellow);padding:5px 10px;border-radius:99px;font-family:var(--display)}
+.select-all{margin-top:14px;margin-bottom:14px;align-self:flex-start;font-size:16px;color:var(--violet);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(113,9,182,.35)}
+
+/* campos */
+.field{margin-top:26px}
+.field label{display:block;font-size:15px;color:var(--muted);margin-bottom:4px}
+.input{width:100%;background:transparent;border:0;border-bottom:2px solid rgba(113,9,182,.28);padding:10px 2px;font-family:var(--body);
+  font-size:25px;color:var(--ink);outline:none;border-radius:0;transition:border-color .2s}
+.input::placeholder{color:rgba(107,92,122,.4)}
+.input:focus{border-color:var(--violet)}
+.phone{display:flex;gap:10px;align-items:flex-end}
+.phone select{flex:none;font-size:20px;padding:12px 4px;-webkit-appearance:none;appearance:none;background:transparent;border:0;
+  border-bottom:2px solid rgba(113,9,182,.28);color:var(--violet);outline:none;border-radius:0}
+.err{color:#B4231B;font-size:15px;margin-top:8px;display:none}
+.err.show{display:block;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* opciones */
+.opts{display:grid;gap:10px;margin-top:24px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 16px;border-radius:18px;background:var(--paper);border:2px solid var(--line);
+  font-size:18px;line-height:1.25;transition:all .2s}
+.opt small{display:block;font-size:15px;color:var(--muted);margin-top:2px;font-style:italic}
+.opt .key{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid rgba(113,9,182,.3);display:grid;place-items:center;font-family:var(--display);font-size:15px;color:var(--violet)}
+.opt[aria-checked="true"]{background:var(--violet);color:var(--tofu);border-color:var(--violet)}
+.opt[aria-checked="true"] small{color:rgba(235,235,215,.8)}
+.opt[aria-checked="true"] .key{background:var(--yellow);border-color:var(--yellow)}
+.opts.row{grid-template-columns:1fr 1fr}
+.opts.row .opt{justify-content:center;text-align:center;padding:16px 10px}
+.sub-q{font-family:var(--display);color:var(--violet);font-size:22px;margin-top:28px}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:15px;line-height:1.45;color:var(--muted);cursor:pointer}
+.consent input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--violet)}
+.consent a{color:var(--violet)}
+
+.actions{position:sticky;bottom:0;padding:18px 0 max(20px,env(safe-area-inset-bottom));margin-top:auto;
+  background:linear-gradient(to top,var(--tofu) 72%,rgba(235,235,215,0));display:flex;align-items:center;gap:14px}
+.actions .btn{flex:1}
+.enter-hint{font-size:14px;color:var(--muted);display:none}
+.trip:focus-visible,.opt:focus-visible,.btn:focus-visible,.back:focus-visible,.select-all:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.spinner{width:20px;height:20px;border-radius:50%;border:3px solid rgba(235,235,215,.35);border-top-color:var(--tofu);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ PASE ============ */
+#done{flex-direction:column;align-items:center;background:var(--violet);color:var(--tofu);position:relative;overflow:hidden}
+#done::before{content:"";position:absolute;width:140vmax;height:140vmax;left:50%;top:-60vmax;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(242,234,153,.22),transparent 70%);pointer-events:none}
+.done-in{position:relative;width:100%;max-width:440px;padding:max(30px,env(safe-area-inset-top)) 22px max(26px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+.done-title{font-family:var(--display);font-weight:500;font-size:clamp(40px,11vw,56px);line-height:1}
+.done-sub{font-style:italic;color:var(--yellow);font-size:20px;margin-top:8px}
+.ticket{width:100%;margin-top:26px;background:var(--tofu);color:var(--ink);border-radius:22px;position:relative;text-align:left;
+  box-shadow:0 30px 60px -24px rgba(0,0,0,.55);animation:rise .8s var(--ease) both;animation-delay:.1s}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(-2deg)}to{opacity:1;transform:none}}
+.t-photo{height:150px;border-radius:22px 22px 0 0;background:url("img/viajes/grupo2.jpg") center 40%/cover;position:relative}
+.t-photo::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(61,4,102,0) 45%,rgba(61,4,102,.85))}
+.t-photo .t-brand{position:absolute;left:18px;bottom:14px;z-index:1;display:flex;align-items:flex-end;gap:12px;color:var(--tofu)}
+.t-photo img{width:58px}
+.t-photo .t-kind{font-family:var(--display);font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);line-height:1.2}
+.t-body{padding:18px 20px 6px}
+.t-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.t-name{font-family:var(--display);font-size:30px;color:var(--violet);line-height:1.05;margin-top:2px;word-break:break-word}
+.t-trips{list-style:none;margin-top:14px;display:grid;gap:8px}
+.t-trips li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:1px dashed rgba(113,9,182,.25)}
+.t-trips li:last-child{border-bottom:0}
+.t-trips span{font-size:18px}
+.t-trips small{display:block;font-size:13px;color:var(--muted);font-style:italic}
+.t-trips b{font-family:var(--display);font-weight:500;color:var(--violet);font-size:22px;white-space:nowrap}
+.t-perf{position:relative;height:26px;margin:4px 0}
+.t-perf::before{content:"";position:absolute;left:18px;right:18px;top:50%;border-top:2px dashed rgba(113,9,182,.25)}
+.t-perf i{position:absolute;top:0;width:26px;height:26px;border-radius:50%;background:var(--violet)}
+.t-perf i:first-child{left:-13px}.t-perf i:last-child{right:-13px}
+.t-foot{display:flex;justify-content:space-between;align-items:center;padding:6px 20px 18px;gap:12px}
+.t-code{font-family:var(--display);font-size:20px;color:var(--violet);letter-spacing:.06em}
+.t-foot .t-label{font-size:11px}
+.barcode{height:34px;width:120px;background:repeating-linear-gradient(90deg,var(--violet) 0 2px,transparent 2px 4px,var(--violet) 4px 5px,transparent 5px 8px,var(--violet) 8px 11px,transparent 11px 12px);opacity:.85;border-radius:2px}
+.done-note{font-size:16px;line-height:1.45;color:rgba(235,235,215,.88);margin-top:20px}
+.done-cta{margin-top:18px;width:100%;display:grid;gap:10px}
+.done-cta .btn{width:100%}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:var(--tofu);padding:14px 20px;border-radius:14px;font-size:16px;
+  max-width:calc(100% - 32px);transition:transform .35s var(--ease);z-index:20;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ============ ESCRITORIO ============ */
+@media (min-width:900px){
+  .intro-in{max-width:1240px;padding:44px 56px;margin:0}
+  .intro-in > *{max-width:520px}
+  .intro-head{margin-top:9vh}
+  .intro-copy{font-size:20px}
+  .intro-cta{margin-top:26px}
+  .intro-photo{inset:0 0 0 38%;background-position:center 70%;transform-origin:center}
+  .intro-photo::after{background:linear-gradient(90deg,#25033F 0%,rgba(37,3,63,.55) 18%,rgba(37,3,63,0) 45%)}
+  .trips{grid-template-columns:1fr 1fr}
+  .trip{height:170px}
+  .trip:last-child:nth-child(odd){grid-column:1/-1}
+  .enter-hint{display:block}
+  .actions .btn{flex:none;min-width:240px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= PORTADA ================= -->
+<section class="screen active" id="intro" aria-labelledby="intro-title">
+  <div class="intro-photo" role="img" aria-label="Grupo de viajeras de WO Travel Club en Islandia"></div>
+  <div class="intro-in">
+    <div class="intro-top">
+      <img class="logo" src="img/wo-logo-tofu.png" alt="WO Travel Club">
+      <span class="live"><i></i>Viajes 2027 · Muy pronto</span>
+    </div>
+    <div class="intro-head fade">
+      <h1 class="intro-title" id="intro-title">Entérate primero.<em>Antes que nadie.</em></h1>
+    </div>
+    <div class="intro-bottom">
+      <div>
+        <p class="intro-copy">Estamos por lanzar los precios de los viajes 2027. Las que estén en la lista prioritaria los reciben primero y separan su cupo antes del lanzamiento público.</p>
+        <div class="proof">
+          <span><b>+35</b>viajeras</span>
+          <span><b>7</b>viajes realizados</span>
+          <span><b>5</b>destinos en 2027</span>
+        </div>
+      </div>
+      <div class="intro-cta">
+        <button class="btn btn-yellow" id="start">Quiero mi pase prioritario
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="fine">Menos de 1 minuto · Sin costo · Sin compromiso</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMULARIO ================= -->
+<section class="screen" id="form" aria-label="Registro">
+  <div class="topbar">
+    <div class="topbar-in">
+      <button class="back" id="back" aria-label="Volver">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <form class="steps" id="steps" novalidate autocomplete="on" onsubmit="return false">
+    <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <!-- 1 -->
+    <div class="step" data-step="viajes">
+      <div class="eyebrow">Viajes 2027</div>
+      <h2 class="q">¿A dónde <em>quieres</em> ir?</h2>
+      <p class="hint">Elige uno o varios. Te avisamos primero de esos.</p>
+      <div class="trips" id="trips"></div>
+      <button type="button" class="select-all" id="all">Me interesan todos</button>
+      <div class="err" id="err-viajes">Elige al menos un viaje.</div>
+      <div class="actions"><button type="button" class="btn btn-violet next" disabled id="next-viajes">Continuar</button><span class="enter-hint">o presiona Enter ↵</span></div>
+    </div>
+
+    <!-- 2 -->
+    <div class="step" data-step="nombre">
+      <div class="eyebrow">Tu pase</div>
+      <h2 class="q">¿Cómo te <em>llamas</em>?</h2>
+      <p class="hint">Así aparecerá en tu pase prioritario.</p>
+      <div class="field">
+        <label for="nombre">Nombre y apellido</label>
+        <input class="input" id="nombre" type="text" autocomplete="name" placeholder="Tu nombre" maxlength="80" enterkeyhint="next">
+        <div class="err" id="err-nombre">Escribe tu nombre y apellido.</div>
+      </div>
+      <div class="actions"><button type="button" class="btn btn-violet next">Continuar</button><span class="enter-hint">o presiona Enter ↵</span></div>
+    </div>
+
+    <!-- 3 -->
+    <div class="step" data-step="contacto">
+      <div class="eyebrow">Contacto</div>
+      <h2 class="q">¿Dónde te <em>avisamos</em>, <span id="hola">viajera</span>?</h2>
+      <p class="hint">Los precios llegan por WhatsApp. Por correo, el detalle de cada viaje.</p>
+      <div class="field">
+        <label for="tel">WhatsApp</label>
+        <div class="phone">
+          <select id="pais-tel" aria-label="Indicativo">
+            <option value="+57">🇨🇴 +57</option><option value="+52">🇲🇽 +52</option><option value="+1">🇺🇸 +1</option>
+            <option value="+34">🇪🇸 +34</option><option value="+51">🇵🇪 +51</option><option value="+56">🇨🇱 +56</option>
+            <option value="+54">🇦🇷 +54</option><option value="+593">🇪🇨 +593</option><option value="+507">🇵🇦 +507</option>
+            <option value="+506">🇨🇷 +506</option><option value="+502">🇬🇹 +502</option><option value="+58">🇻🇪 +58</option>
+            <option value="otro">Otro</option>
+          </select>
+          <input class="input" id="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="300 000 0000" maxlength="20" enterkeyhint="next">
+        </div>
+        <div class="err" id="err-tel">Revisa tu número de WhatsApp.</div>
+      </div>
+      <div class="field">
+        <label for="email">Correo</label>
+        <input class="input" id="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" maxlength="120" enterkeyhint="next">
+        <div class="err" id="err-email">Revisa tu correo.</div>
+      </div>
+      <div class="actions"><button type="button" class="btn btn-violet next">Continuar</button><span class="enter-hint">o presiona Enter ↵</span></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="step" data-step="ciudad">
+      <div class="eyebrow">Punto de partida</div>
+      <h2 class="q">¿Desde dónde <em>viajarías</em>?</h2>
+      <div class="field">
+        <label for="ciudad">Ciudad y país</label>
+        <input class="input" id="ciudad" type="text" autocomplete="address-level2" placeholder="Medellín, Colombia" maxlength="80" enterkeyhint="next">
+        <div class="err" id="err-ciudad">Cuéntanos tu ciudad.</div>
+      </div>
+      <div class="actions"><button type="button" class="btn btn-violet next">Continuar</button><span class="enter-hint">o presiona Enter ↵</span></div>
+    </div>
+
+    <!-- 5 -->
+    <div class="step" data-step="intencion">
+      <div class="eyebrow">Sin presión</div>
+      <h2 class="q">¿Qué tan <em>lista</em> estás?</h2>
+      <p class="hint">Nos ayuda a saber a quién escribirle primero cuando abramos cupos.</p>
+      <div class="opts" role="radiogroup" aria-label="¿Qué tan lista estás?" data-group="intencion">
+        <button type="button" class="opt" role="radio" aria-checked="false" data-value="Lista para reservar"><span class="key">A</span><span>Lista para reservar<small>Apenas salgan los precios, separo mi cupo</small></span></button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-value="Lo está pensando"><span class="key">B</span><span>Lo estoy pensando<small>Quiero ver precios y fechas para decidir</small></span></button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-value="Solo explorando"><span class="key">C</span><span>Solo estoy explorando<small>Me gusta la idea, sin planes aún</small></span></button>
+      </div>
+      <div class="err" id="err-intencion">Elige una opción.</div>
+    </div>
+
+    <!-- 6 -->
+    <div class="step" data-step="final">
+      <div class="eyebrow">Último paso</div>
+      <h2 class="q">¿Ya viajaste <em>con WO</em>?</h2>
+      <div class="opts row" role="radiogroup" aria-label="¿Ya viajaste con WO?" data-group="ya">
+        <button type="button" class="opt" role="radio" aria-checked="false" data-value="Sí">Sí, ya viajé</button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-value="No">Sería mi primera vez</button>
+      </div>
+      <div class="err" id="err-ya">Elige una opción.</div>
+      <label class="consent">
+        <input type="checkbox" id="acepto">
+        <span>Autorizo a WO Travel Club a usar mis datos para enviarme información de sus viajes, según la Ley 1581 de 2012. Puedo pedir que los borren cuando quiera escribiendo a <a href="mailto:wotravelcub@outlook.com">wotravelcub@outlook.com</a>.</span>
+      </label>
+      <div class="err" id="err-acepto">Necesitamos tu autorización para escribirte.</div>
+      <div class="actions"><button type="button" class="btn btn-violet" id="send">Obtener mi pase</button></div>
+    </div>
+  </form>
+</section>
+
+<!-- ================= PASE ================= -->
+<section class="screen" id="done" aria-live="polite">
+  <div class="done-in">
+    <h2 class="done-title">Estás dentro.</h2>
+    <p class="done-sub" id="done-sub">Tu cupo en la fila ya es tuyo.</p>
+
+    <div class="ticket" id="ticket">
+      <div class="t-photo"><div class="t-brand"><img src="img/wo-logo-tofu.png" alt=""><div class="t-kind">Pase<br>prioritario</div></div></div>
+      <div class="t-body">
+        <div class="t-label">Viajera</div>
+        <div class="t-name" id="t-name">—</div>
+        <ul class="t-trips" id="t-trips"></ul>
+      </div>
+      <div class="t-perf"><i></i><i></i></div>
+      <div class="t-foot">
+        <div><div class="t-label">Código</div><div class="t-code" id="t-code">WO27</div></div>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <p class="done-note">Toma captura de tu pase. Te escribimos por WhatsApp antes del lanzamiento público.</p>
+    <div class="done-cta">
+      <a class="btn btn-yellow" id="share" target="_blank" rel="noopener">Invita a una amiga</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/wo.travelclub/" target="_blank" rel="noopener">Síguenos en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN — lo único que hay que editar
+   ===================================================================== */
+// 1) URL del script de Google (termina en /exec)
+const ENDPOINT = "PEGA_AQUI_LA_URL_DEL_SCRIPT";
+
+// 2) Viajes. El "id" debe coincidir con la lista VIAJES del script de Google.
+//    foto: ruta de la imagen (déjala vacía "" para la tarjeta de color).
+//    nuevo: true muestra la etiqueta "Nuevo destino".
+const VIAJES = [
+  { id: "colombia",          nombre: "Colombia",            cuando: "Marzo 2027",      tag: "Selva, ríos y cerros",    foto: "img/viajes/colombia.jpg", pos: "center 60%" },
+  { id: "guatemala",         nombre: "Guatemala",           cuando: "Abril 2027",      tag: "Volcanes y lago Atitlán", foto: "img/viajes/guatemala.jpg", pos: "center 38%" },
+  { id: "suiza-toscana",     nombre: "Suiza + Toscana",     cuando: "Sept – oct 2027", tag: "Alpes y viñedos",         foto: "img/viajes/suiza-toscana.jpg", pos: "center 30%" },
+  { id: "islandia",          nombre: "Islandia",            cuando: "Octubre 2027",    tag: "Auroras y glaciares",     foto: "img/viajes/islandia.jpg", pos: "center 40%" },
+  { id: "tanzania-zanzibar", nombre: "Tanzania + Zanzíbar", cuando: "Noviembre 2027",  tag: "Safari y mar turquesa",   foto: "", nuevo: true },
+];
+
+// 3) Link que se comparte con "Invita a una amiga"
+const LINK_PAGINA = "https://wo-travelclub.github.io/lista-de-espera.html";
+/* ===================================================================== */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const state = { viajes: new Set(), intencion: "", ya: "" };
+const steps = $$(".step");
+let i = 0;
+const buzz = () => { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} };
+
+// barra de progreso por segmentos
+steps.forEach(() => $("#progress").appendChild(document.createElement("i")));
+
+// tarjetas
+const tripsEl = $("#trips");
+VIAJES.forEach(v => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "trip" + (v.foto ? "" : " nophoto"); b.dataset.id = v.id; b.setAttribute("aria-pressed", "false");
+  if (v.foto) { b.style.backgroundImage = `url("${v.foto}")`; b.style.backgroundPosition = v.pos || "center"; }
+  b.innerHTML = '<span class="in"><span class="when"></span><span class="name"></span><span class="tag"></span></span>'
+    + (v.nuevo ? '<span class="new">Nuevo destino</span>' : '')
+    + '<span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#7109B6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+  b.querySelector(".when").textContent = v.cuando;
+  b.querySelector(".name").textContent = v.nombre;
+  b.querySelector(".tag").textContent = v.tag;
+  b.setAttribute("aria-label", `${v.nombre}, ${v.cuando}`);
+  b.addEventListener("click", () => { toggleTrip(v.id); buzz(); });
+  tripsEl.appendChild(b);
+});
+function toggleTrip(id, force) {
+  const on = force ?? !state.viajes.has(id);
+  on ? state.viajes.add(id) : state.viajes.delete(id);
+  tripsEl.querySelector(`[data-id="${id}"]`).setAttribute("aria-pressed", String(on));
+  $("#next-viajes").disabled = state.viajes.size === 0;
+  $("#next-viajes").textContent = state.viajes.size > 1 ? `Continuar con ${state.viajes.size} viajes` : "Continuar";
+  $("#all").textContent = state.viajes.size === VIAJES.length ? "Quitar todos" : "Me interesan todos";
+  hideErr("viajes");
+}
+$("#all").addEventListener("click", () => { const all = state.viajes.size !== VIAJES.length; VIAJES.forEach(v => toggleTrip(v.id, all)); });
+
+// opciones (la de intención avanza sola)
+$$(".opts").forEach(g => g.querySelectorAll(".opt").forEach(o => o.addEventListener("click", () => {
+  g.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-checked", "false"));
+  o.setAttribute("aria-checked", "true"); state[g.dataset.group] = o.dataset.value; hideErr(g.dataset.group); buzz();
+  if (g.dataset.group === "intencion") setTimeout(() => go(i + 1), 320);
+})));
+
+// navegación
+function show(id) {
+  $$(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+  window.scrollTo(0, 0);
+}
+function go(n) {
+  i = Math.max(0, Math.min(steps.length - 1, n));
+  steps.forEach((s, k) => s.classList.toggle("active", k === i));
+  $$("#progress i").forEach((b, k) => b.classList.toggle("on", k <= i));
+  window.scrollTo(0, 0);
+  const f = steps[i].querySelector(".input");
+  if (f && window.matchMedia("(hover:hover)").matches) setTimeout(() => f.focus(), 350);
+}
+$("#start").addEventListener("click", () => { show("form"); go(0); history.pushState({ s: 0 }, ""); });
+$("#back").addEventListener("click", back);
+function back() { i === 0 ? show("intro") : go(i - 1); }
+window.addEventListener("popstate", () => { if ($("#form").classList.contains("active")) { back(); if ($("#form").classList.contains("active")) history.pushState({}, ""); } });
+$$(".next").forEach(b => b.addEventListener("click", next));
+$("#send").addEventListener("click", submit);
+document.addEventListener("keydown", e => {
+  if (!$("#form").classList.contains("active")) return;
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); i === steps.length - 1 ? submit() : next(); }
+  const g = steps[i].querySelector(".opts");
+  if (g && document.activeElement.tagName !== "INPUT" && /^[abc]$/i.test(e.key)) {
+    const o = g.querySelectorAll(".opt")["abc".indexOf(e.key.toLowerCase())]; if (o) o.click();
+  }
+});
+$$(".input").forEach(inp => inp.addEventListener("input", () => hideErr(inp.id)));
+$("#acepto").addEventListener("change", () => hideErr("acepto"));
+
+function showErr(k) { const e = $("#err-" + k); e.classList.remove("show"); void e.offsetWidth; e.classList.add("show"); }
+function hideErr(k) { const e = $("#err-" + k); if (e) e.classList.remove("show"); }
+const val = id => $("#" + id).value.trim();
+const firstName = () => val("nombre").split(/\s+/)[0] || "";
+
+function validate(k) {
+  const s = steps[k].dataset.step;
+  if (s === "viajes" && !state.viajes.size) { showErr("viajes"); return false; }
+  if (s === "nombre" && val("nombre").length < 3) { showErr("nombre"); return false; }
+  if (s === "contacto") {
+    let ok = true; const d = val("tel").replace(/\D/g, "");
+    if (d.length < 7 || d.length > 15) { showErr("tel"); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email"))) { showErr("email"); ok = false; }
+    return ok;
+  }
+  if (s === "ciudad" && val("ciudad").length < 2) { showErr("ciudad"); return false; }
+  if (s === "intencion" && !state.intencion) { showErr("intencion"); return false; }
+  if (s === "final") {
+    let ok = true;
+    if (!state.ya) { showErr("ya"); ok = false; }
+    if (!$("#acepto").checked) { showErr("acepto"); ok = false; }
+    return ok;
+  }
+  return true;
+}
+function next() {
+  if (!validate(i)) return;
+  if (steps[i].dataset.step === "nombre") $("#hola").textContent = firstName() || "viajera";
+  go(i + 1);
+}
+
+// envío
+let sending = false;
+async function submit() {
+  if (sending || !validate(i)) return;
+  sending = true;
+  const btn = $("#send"); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Creando tu pase…';
+  const p = new URLSearchParams(location.search);
+  const code = $("#pais-tel").value;
+  let origen = p.get("utm_source") || p.get("ref") || p.get("src");
+  if (!origen) { try { origen = document.referrer ? new URL(document.referrer).hostname : "directo"; } catch (e) { origen = "directo"; } }
+  const payload = {
+    nombre: val("nombre"), whatsapp: (code === "otro" ? "" : code + " ") + val("tel"), email: val("email").toLowerCase(),
+    ciudad: val("ciudad"), viajes: [...state.viajes], intencion: state.intencion, yaViajo: state.ya,
+    autorizacion: true, origen, website: $("#website").value
+  };
+  let res;
+  try {
+    if (!/^https:\/\/script\.google\.com\//.test(ENDPOINT)) throw new Error("ENDPOINT sin configurar");
+    const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    res = await r.json();
+    if (!res.ok) throw new Error(res.error || "Error");
+  } catch (err) {
+    console.error(err);
+    btn.disabled = false; btn.textContent = "Obtener mi pase"; sending = false;
+    toast("No pudimos guardar tu registro. Revisa tu conexión e inténtalo de nuevo.");
+    return;
+  }
+  finish(res);
+}
+function finish(res) {
+  const pos = res.posiciones || {};
+  $("#t-name").textContent = val("nombre");
+  $("#done-sub").textContent = firstName() ? `Tu lugar en la fila ya es tuyo, ${firstName()}.` : "Tu lugar en la fila ya es tuyo.";
+  const ul = $("#t-trips"); ul.innerHTML = "";
+  VIAJES.filter(v => state.viajes.has(v.id)).forEach(v => {
+    const li = document.createElement("li");
+    const l = document.createElement("span"); l.textContent = v.nombre;
+    const sm = document.createElement("small"); sm.textContent = v.cuando; l.appendChild(sm);
+    const b = document.createElement("b"); b.textContent = pos[v.id] ? "#" + String(pos[v.id]).padStart(2, "0") : "✓";
+    li.append(l, b); ul.appendChild(li);
+  });
+  $("#t-code").textContent = res.codigo || "WO27";
+  const msg = "Me uní a la lista prioritaria de WO Travel Club para recibir los precios de los viajes 2027 antes que nadie. Únete tú también: " + LINK_PAGINA + "?ref=amiga";
+  $("#share").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  show("done");
+}
+let tt; function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 4500); }
+</script>
+</body>
+</html>
