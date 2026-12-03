@@ -189,12 +189,18 @@ a{color:inherit}
 .t-foot .t-label{font-size:11px}
 .barcode{height:34px;width:120px;background:repeating-linear-gradient(90deg,var(--violet) 0 2px,transparent 2px 4px,var(--violet) 4px 5px,transparent 5px 8px,var(--violet) 8px 11px,transparent 11px 12px);opacity:.85;border-radius:2px}
 .done-note{font-size:16px;line-height:1.45;color:rgba(235,235,215,.88);margin-top:20px}
-.done-cta{margin-top:18px;width:100%;display:grid;gap:10px}
+.club{width:100%;margin-top:22px;padding:18px;border-radius:20px;background:rgba(235,235,215,.1);border:1px solid rgba(242,234,153,.35);text-align:left}
+.club-txt b{display:block;font-family:var(--display);font-weight:500;font-size:22px;color:var(--yellow);line-height:1.1}
+.club-txt span{display:block;font-size:16px;line-height:1.4;color:rgba(235,235,215,.88);margin-top:6px}
+.club .btn{width:100%;margin-top:14px}
+.ig{font-size:15px;color:rgba(235,235,215,.75);text-decoration:underline;text-underline-offset:4px;margin-top:4px}
+.done-cta{margin-top:14px;width:100%;display:grid;gap:10px;justify-items:center}
+
 .done-cta .btn{width:100%}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:var(--tofu);padding:14px 20px;border-radius:14px;font-size:16px;
-  max-width:calc(100% - 32px);transition:transform .35s var(--ease);z-index:20;text-align:center}
-.toast.show{transform:translateX(-50%) translateY(0)}
+  max-width:calc(100% - 32px);transition:transform .35s var(--ease),visibility .35s;z-index:20;text-align:center;visibility:hidden}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
 
 /* ============ ESCRITORIO ============ */
 @media (min-width:900px){
@@ -376,9 +382,16 @@ a{color:inherit}
     </div>
 
     <p class="done-note">Toma captura de tu pase. Te escribimos por WhatsApp antes del lanzamiento público.</p>
+    <div class="club">
+      <div class="club-txt"><b>Mientras tanto, únete al club</b><span>Nuestra comunidad de viajeras en WhatsApp: tips, recomendaciones y mujeres que viajan como tú.</span></div>
+      <a class="btn btn-yellow" href="https://chat.whatsapp.com/EVtFzPZpjorFNPUQbNUlJg?mode=gi_t" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.23 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+        Únete al club de viajeras
+      </a>
+    </div>
     <div class="done-cta">
-      <a class="btn btn-yellow" id="share" target="_blank" rel="noopener">Invita a una amiga</a>
-      <a class="btn btn-ghost" href="https://www.instagram.com/wo.travelclub/" target="_blank" rel="noopener">Síguenos en Instagram</a>
+      <a class="btn btn-ghost" id="share" target="_blank" rel="noopener">Invita a una amiga</a>
+      <a class="ig" href="https://www.instagram.com/wo.travelclub/" target="_blank" rel="noopener">Síguenos en Instagram @wo.travelclub</a>
     </div>
   </div>
 </section>
