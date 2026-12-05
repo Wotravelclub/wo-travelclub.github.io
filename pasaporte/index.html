@@ -394,7 +394,7 @@ document.addEventListener('keydown',e=>{if($('story').hidden||recState)return;if
 
 const slugN=()=>(rec.name.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'viajera');
 const IG='https://www.instagram.com/wo.travelclub/';
-const IG_CAL='';
+const IG_CAL='https://www.instagram.com/p/Dgk_DWXEeAf/?img_index=5';
 const MSGT=()=>{const S=stats();return `Soy Viajera WO 💜 Llevo ${S.n} ${S.n===1?'viaje':'viajes'} y ${fmt(S.total)} km recorridos con WO Travel Club. ¿Te animas a viajar conmigo en 2027? ${IG}`};
 if(IG_CAL){$('cal').href=IG_CAL;$('o-ig').href=IG_CAL}
 function dataBlob(){const u=cv.toDataURL('image/png'),bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:'image/png'})}
