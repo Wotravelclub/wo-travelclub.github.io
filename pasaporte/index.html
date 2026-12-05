@@ -90,6 +90,7 @@ dl{margin:0;display:grid;gap:2px}dt{font-size:13px;color:#6b4f84}dd{margin:0 0 6
 .story{position:fixed;inset:0;z-index:40;background:radial-gradient(80% 60% at 50% 0%,#3c1072,#0d0218 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}
 .story canvas{height:min(calc(100dvh - 96px),calc((100vw - 24px)*16/9));aspect-ratio:9/16;width:auto;border-radius:14px;cursor:pointer;touch-action:manipulation;background:#16052a}
 .sc{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.sc .b.gold{background:transparent;border:2px solid #FF6C3F;color:#EBEBD7;font-weight:700;box-shadow:0 0 22px -6px #ff6c3f99}
 .sc .b{border-color:#EBEBD7;color:#EBEBD7;min-height:44px;font-size:15px;padding:0 16px}
 .sc button.b.solid{background:linear-gradient(120deg,#fbf6c8,#F2EA99);border-color:transparent;color:#3a0763}
 #rec{color:#EBEBD7;font-size:14px;min-width:1px}
@@ -135,13 +136,14 @@ dialog .b{border-color:#3a0763;color:#3a0763}dialog .b.solid{color:#fff}
 
 <div class="story" id="story" hidden>
 <canvas id="cv" width="1080" height="1920" aria-label="Tu historia WO. Toca a la derecha para avanzar y a la izquierda para volver."></canvas>
-<div class="sc"><button class="b solid" id="share" type="button">Compartir</button><button class="b" id="again" type="button">Repetir</button><a class="b" id="cal" href="https://www.instagram.com/wo.travelclub/" target="_blank" rel="noopener">Calendario 2027</a><button class="b" id="sclose" type="button">Salir</button><span id="rec" role="status"></span></div>
+<div class="sc"><button class="b solid" id="share" type="button">Compartir</button><button class="b" id="again" type="button">Repetir</button><button class="b" id="sclose" type="button">Salir</button><a class="b gold" id="cal" href="https://www.instagram.com/wo.travelclub/" target="_blank" rel="noopener" hidden>Ver el calendario 2027 ✈</a><span id="rec" role="status"></span></div>
 </div>
 
 <dialog id="sh" class="sheet"><h3>Comparte tu historia WO</h3>
 <div class="opts">
-<button class="op" id="o-img" type="button"><b>Imagen de esta tarjeta</b><span>Para historias de Instagram, TikTok, Facebook o WhatsApp</span></button>
+<button class="op" id="o-card" type="button"><b>Esta tarjeta en video</b><span>Con su animación (el globo, tus sellos…), lista para tu historia</span></button>
 <button class="op" id="o-vid" type="button"><b>Video de toda tu historia</b><span>Con el globo y tus sellos, listo para historias y reels</span></button>
+<button class="op" id="o-img" type="button"><b>Esta tarjeta en imagen</b><span>Una foto fija para historias o WhatsApp</span></button>
 <a class="op" id="o-wa" href="#" target="_blank" rel="noopener"><b>Enviar por WhatsApp</b><span>Un mensaje a quien quieras, contando que eres Viajera WO</span></a>
 <button class="op" id="o-copy" type="button"><b>Copiar mensaje</b><span>Para pegarlo en cualquier chat o red</span></button>
 <a class="op" id="o-ig" href="https://www.instagram.com/wo.travelclub/" target="_blank" rel="noopener"><b>Ver el calendario 2027</b><span>Nuestros próximos viajes en @wo.travelclub</span></a>
@@ -260,7 +262,7 @@ async function unlock(ced){
  const key=await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['decrypt']);
  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(r.iv)},key,b64(r.c));
  const o=JSON.parse(new TextDecoder().decode(pt));
- return {name:String(o.n||''),trips:Array.isArray(o.t)?o.t.filter(x=>byId[x]):[],photo:okPhoto(o.f)?o.f:null,o:o.o||null,v:okMedia(o.v)?o.v:null,k:okKey(o.k)?o.k:null};
+ return {name:String(o.n||''),trips:Array.isArray(o.t)?o.t.filter(x=>byId[x]):[],photo:okPhoto(o.f)?o.f:null,o:o.o||null,v:okMedia(o.v)?o.v:null,k:okKey(o.k)?o.k:null,c:Array.isArray(o.c)&&o.c.every(okMedia)?o.c:null};
 }
 const msg=$('msg');
 $('ced').addEventListener('submit',async e=>{e.preventDefault();const ced=$('cc').value.normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -270,7 +272,7 @@ $('ced').addEventListener('submit',async e=>{e.preventDefault();const ced=$('cc'
  else{rec=r;try{localStorage.setItem('wo-pass',JSON.stringify(r))}catch(_){}show()}}
  catch(err){msg.className='msg err';msg.textContent='No pudimos abrir el pasaporte. Revisa tu conexión e inténtalo de nuevo.'}
  $('go').disabled=false});
-async function show(){$('go').disabled=true;msg.className='msg';msg.textContent='Preparando tu historia…';await prep();$('go').disabled=false;msg.textContent='';$('login').hidden=true;$('story').hidden=false;document.body.style.overflow='hidden';play(0);VID=null;vidBlob=null;prefetchVid()}
+async function show(){$('go').disabled=true;msg.className='msg';msg.textContent='Preparando tu historia…';await prep();$('go').disabled=false;msg.textContent='';$('login').hidden=true;$('story').hidden=false;document.body.style.overflow='hidden';PAUSED=false;play(0);VID=null;vidBlob=null;for(const k in CLIP)delete CLIP[k];for(const k in clipBlob)delete clipBlob[k];prefetchVid()}
 function logout(){if(recState)return;cancelAnimationFrame(raf);rec=null;try{localStorage.removeItem('wo-pass')}catch(_){}if(location.hash)location.hash='';$('cc').value='';msg.textContent='';$('story').hidden=true;$('login').hidden=false;document.body.style.overflow=''}
 function fromHash(){const h=location.hash.slice(1);if(!h.startsWith('p-'))return null;const [a,b]=h.slice(2).split('--');let name='';
  try{name=new TextDecoder().decode(new Uint8Array(((b||'').match(/../g)||[]).map(x=>parseInt(x,16))))}catch(e){}
@@ -383,10 +385,10 @@ function globe(t,S,D0,DT){
  else{const a=eo(cl(t-D0-n*DT,300,900));T(`${S.countries.length} ${S.countries.length===1?'país':'países'} · ${n} ${n===1?'viaje':'viajes'}`,W/2,1660,'700 80px Aquavit, serif',C.yel,'center',a)}
  foot(C.tofu);
 }
-function frame(now){const c=cards[cur];let t=now-t0;if(t>=c.d){if(cur<cards.length-1){cur++;t0=now;t=0}else{t=c.d;if(recState&&!recState.done){recState.done=true;setTimeout(()=>recState&&recState.mr.stop(),400)}}}
- cx.save();cards[cur].f(t);cx.restore();bars(cards[cur].c);raf=requestAnimationFrame(frame)}
+function frame(now){if(PAUSED){raf=requestAnimationFrame(frame);return}const c=cards[cur];let t=now-t0;if(t>=c.d){if(cur<cards.length-1){cur++;t0=now;t=0}else{t=c.d;if(recState&&!recState.done){recState.done=true;setTimeout(()=>recState&&recState.mr.stop(),400)}}}
+ cx.save();cards[cur].f(t);cx.restore();bars(cards[cur].c);const last=cur===cards.length-1;if($('cal').hidden===last)$('cal').hidden=!last;raf=requestAnimationFrame(frame)}
 function play(from=0){cancelAnimationFrame(raf);cur=from;t0=performance.now();raf=requestAnimationFrame(frame)}
-$('sclose').onclick=logout;$('again').onclick=()=>{if(!recState)play(0)};
+$('sclose').onclick=logout;$('again').onclick=()=>{if(!recState){PAUSED=false;play(0)}};
 cv.addEventListener('click',e=>{if(recState)return;const r=cv.getBoundingClientRect();if(e.clientX-r.left<r.width/3){if(cur>0){cur--;t0=performance.now()}else t0=performance.now()}else if(cur<cards.length-1){cur++;t0=performance.now()}});
 document.addEventListener('keydown',e=>{if($('story').hidden||recState)return;if(e.key==='ArrowRight'&&cur<cards.length-1){cur++;t0=performance.now()}if(e.key==='ArrowLeft'&&cur>0){cur--;t0=performance.now()}});
 
@@ -397,7 +399,9 @@ const MSGT=()=>{const S=stats();return `Soy Viajera WO 💜 Llevo ${S.n} ${S.n==
 if(IG_CAL){$('cal').href=IG_CAL;$('o-ig').href=IG_CAL}
 function dataBlob(){const u=cv.toDataURL('image/png'),bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:'image/png'})}
 async function media(path,k,type){const r=await fetch(path);if(!r.ok)throw new Error('media');const b=new Uint8Array(await r.arrayBuffer());const key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);return new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))],{type})}
-let VID=null,vidBlob=null,svBlob=null,svName='';
+let VID=null,vidBlob=null,svBlob=null,svName='',PAUSED=false,pauseAt=0,SI=0;const CLIP={},clipBlob={};
+function pause(){if(!PAUSED){PAUSED=true;pauseAt=performance.now()}}function resume(){if(PAUSED){t0+=performance.now()-pauseAt;PAUSED=false}}
+function prefetchClip(i){if(!(rec&&rec.c&&rec.k&&rec.c.length===cards.length&&rec.c[i]))return null;if(!CLIP[i])CLIP[i]=media(rec.c[i],rec.k,'video/mp4').then(b=>(clipBlob[i]=b)).catch(()=>{delete CLIP[i];return null});return CLIP[i]}
 function prefetchVid(){if(!VID&&rec&&rec.v&&rec.k)VID=media(rec.v,rec.k,'video/mp4').then(b=>(vidBlob=b)).catch(()=>{VID=null;return null});return VID}
 const canFiles=f=>{try{return !!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
 async function nativeShare(blob,name){const f=new File([blob],name,{type:blob.type});if(!canFiles(f))return false;try{await navigator.share({files:[f],text:MSGT()})}catch(e){}return true}
@@ -408,9 +412,13 @@ function ready(blob,name){svBlob=blob;svName=name;const u=URL.createObjectURL(bl
 async function shareFile(blob,name){if(!(await nativeShare(blob,name)))ready(blob,name)}
 $('svsh').onclick=()=>svBlob&&nativeShare(svBlob,svName);
 $('svclose').onclick=()=>$('sv').close();
-$('share').onclick=()=>{if(recState)return;prefetchVid();$('o-wa').href='https://wa.me/?text='+encodeURIComponent(MSGT());$('o-vid').querySelector('span').textContent='Con el globo y tus sellos, listo para historias y reels';$('sh').showModal()};
-$('shclose').onclick=()=>$('sh').close();$('sh').addEventListener('click',e=>{if(e.target===$('sh'))$('sh').close()});
-$('o-img').onclick=()=>{$('sh').close();shareFile(dataBlob(),`historia-wo-${slugN()}.png`)};
+$('share').onclick=()=>{if(recState)return;pause();SI=cur;prefetchClip(SI);prefetchVid();$('o-card').hidden=!(rec.c&&rec.c.length===cards.length);$('o-card').querySelector('span').textContent='Con su animación (el globo, tus sellos…), lista para tu historia';$('o-wa').href='https://wa.me/?text='+encodeURIComponent(MSGT());$('o-vid').querySelector('span').textContent='Con el globo y tus sellos, listo para historias y reels';$('sh').showModal()};
+$('shclose').onclick=()=>$('sh').close();$('sh').addEventListener('close',()=>{if(!$('sv').open)resume()});$('sv').addEventListener('close',resume);$('sh').addEventListener('click',e=>{if(e.target===$('sh'))$('sh').close()});
+$('o-img').onclick=()=>{const b=dataBlob();$('sh').close();shareFile(b,`historia-wo-${slugN()}.png`)};
+$('o-card').onclick=async()=>{const name=`historia-wo-${slugN()}-${SI+1}.mp4`;
+ if(clipBlob[SI]){const b=clipBlob[SI];$('sh').close();return shareFile(b,name)}
+ const p=prefetchClip(SI),sp=$('o-card').querySelector('span');if(!p)return;
+ sp.textContent='Preparando el video…';const b=await p;if(b){$('sh').close();ready(b,name)}else sp.textContent='No pudimos cargar el video. Inténtalo otra vez.'};
 $('o-wa').addEventListener('click',()=>$('sh').close());
 $('o-ig').addEventListener('click',()=>$('sh').close());
 $('o-copy').onclick=async()=>{try{await navigator.clipboard.writeText(MSGT());$('o-copy').querySelector('span').textContent='Copiado ✓ Pégalo donde quieras'}catch(e){$('o-copy').querySelector('span').textContent=MSGT()}};
@@ -429,7 +437,7 @@ function record(){if(recState)return;if(!window.MediaRecorder||!cv.captureStream
 
 /* ---------- inicio ---------- */
 const h=fromHash();
-if(h){rec=h;show()}else{try{const s=JSON.parse(localStorage.getItem('wo-pass')||'null');if(s&&s.name&&Array.isArray(s.trips)){rec={name:String(s.name),trips:s.trips.filter(x=>byId[x]),photo:okPhoto(s.photo)?s.photo:null,o:s.o||null,v:okMedia(s.v)?s.v:null,k:okKey(s.k)?s.k:null};show()}}catch(e){}}
+if(h){rec=h;show()}else{try{const s=JSON.parse(localStorage.getItem('wo-pass')||'null');if(s&&s.name&&Array.isArray(s.trips)){rec={name:String(s.name),trips:s.trips.filter(x=>byId[x]),photo:okPhoto(s.photo)?s.photo:null,o:s.o||null,v:okMedia(s.v)?s.v:null,k:okKey(s.k)?s.k:null,c:Array.isArray(s.c)&&s.c.every(okMedia)?s.c:null};show()}}catch(e){}}
 
 }
 </script>
