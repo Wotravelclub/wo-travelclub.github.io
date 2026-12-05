@@ -37,6 +37,7 @@ h1{font-size:clamp(32px,5vw,48px)}
 .closed svg{width:52%}.closed .t{font:700 clamp(22px,3vw,30px)/1 Aquavit,serif;letter-spacing:.12em;margin:14px 0 6px}.closed .s{font:italic 400 15px Calendula,sans-serif}
 form.ced{display:flex;gap:10px;flex-wrap:wrap;max-width:460px}
 form.ced input{flex:1 1 260px;font:600 19px Calendula,sans-serif;letter-spacing:.02em;min-height:54px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:light-dark(#fff,#22093d);color:var(--ink)}
+.hint{margin:10px 0 0;font-size:14px;color:var(--muted);max-width:52ch}.hint b{font-weight:600}
 .msg{min-height:24px;margin:12px 0 0;font-weight:500}
 .msg.err{color:light-dark(#a3261a,#ffb4a2)}
 .fine{font-size:13px;color:var(--muted);max-width:52ch;margin-top:18px}
@@ -129,6 +130,7 @@ dialog .b{border-color:#3a0763;color:#3a0763}dialog .b.solid{color:#fff}
 <input id="cc" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="Documento o celular" required>
 <button class="b solid" id="go" type="submit">Abrir mi pasaporte</button>
 </form>
+<p class="hint">Escribe tu documento, o tu celular sin espacios, <b>con o sin indicativo</b>. Ejemplo: 3001234567 o 573001234567.</p>
 <p class="msg" id="msg" role="status"></p>
 <p class="fine">Tu documento no se envía a ningún lado: se usa solo en tu celular para abrir tu pasaporte. ¿No lo encuentras? Escríbenos por WhatsApp al +57 313 889 5269 (<a href="https://wa.me/573138895269">abrir chat</a>).</p>
 </div>
