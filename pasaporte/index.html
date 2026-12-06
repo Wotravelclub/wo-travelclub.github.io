@@ -196,6 +196,13 @@ const ch=u=>`<rect x="22" y="22" width="176" height="176" rx="16" stroke-width="
 <path class="p" d="M93,110 L100,94 Q104,87 108,95 L116,108 L109,104 L103,112 L97,106 Z"/>
 <line x1="36" y1="164" x2="184" y2="164" stroke-width="2"/>
 <text x="110" y="181" font-size="8" text-anchor="middle" letter-spacing="1">SCHWEIZ · SUISSE · SVIZZERA</text>`;
+const it1=u=>`<path d="M28,206 V104 A82,82 0 0 1 192,104 V206 Z" stroke-width="4"/><path d="M36,198 V104 A74,74 0 0 1 184,104 V198 Z" stroke-width="1.5"/>
+<text x="110" y="66" font-size="16" text-anchor="middle" letter-spacing="3">TOSCANA</text>
+<circle cx="148" cy="96" r="9" stroke-width="2"/>
+<path class="f c" d="M37,152 Q78,118 118,140 T183,128 V170 H37 Z"/>
+<path class="f c" d="M66,146 C60,128 64,108 69,98 C74,108 78,128 72,146 Z"/><path class="f c" d="M80,148 C75,132 78,116 82,108 C86,116 89,132 85,148 Z"/><path class="f c" d="M152,138 C146,120 150,100 155,90 C160,100 164,120 158,138 Z"/>
+<path d="M38,172 Q90,156 140,170 T182,166" stroke-width="2"/>
+<text x="110" y="190" font-size="13" text-anchor="middle" letter-spacing="2">ITALIA · 2026</text>`;
 const is1=u=>`<polygon points="${poly(110,110,102,8,22.5)}" stroke-width="4"/><polygon points="${poly(110,110,93,8,22.5)}" stroke-width="1.5"/>
 <text x="110" y="66" font-size="22" text-anchor="middle" letter-spacing="2">ISLANDIA</text>
 <path d="M44,98 C72,78 92,112 122,92 S160,74 176,90" stroke-width="2.5"/><path d="M50,108 C78,90 98,120 128,102 S162,88 172,98" stroke-width="1.5"/>
@@ -224,7 +231,8 @@ const TR=[
 {id:'gua25',place:'Guatemala',region:'Centroamérica',country:'Guatemala',year:2025,ink:'#7109B6',draw:gt1,ll:[-90.73,14.56]},
 {id:'mav26',place:'Cerros de Mavicure',region:'Guainía, Colombia',country:'Colombia',year:2026,ink:'#FF6C3F',draw:mav,ll:[-68.18,3.84]},
 {id:'gaj26',place:'La Guajira',region:'Caribe colombiano',country:'Colombia',year:2026,ink:'#FF6C3F',draw:gaj,ll:[-72.15,12.2]},
-{id:'sui26',place:'Suiza',region:'Alpes suizos',country:'Suiza',year:2026,ink:'#021E98',draw:ch,ll:[8.23,46.82]},
+{id:'sui26',place:'Suiza',region:'Alpes suizos',country:'Suiza',year:2026,ink:'#021E98',draw:ch,ll:[8.23,46.82],g:'st26'},
+{id:'ita26',place:'Toscana',region:'Italia',country:'Italia',year:2026,ink:'#FF6C3F',draw:it1,ll:[11.26,43.77],g:'st26'},
 {id:'isl26',place:'Islandia',region:'Atlántico Norte',country:'Islandia',year:2026,ink:'#7109B6',draw:is2,ll:[-21.94,64.15]},
 {id:'gua26',place:'Guatemala',region:'Centroamérica',country:'Guatemala',year:2026,ink:'#021E98',draw:gt2,ll:[-90.73,14.56]}];
 const byId=Object.fromEntries(TR.map(t=>[t.id,t]));
@@ -246,7 +254,7 @@ const rot=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%997;return {r:
 const okMedia=p=>typeof p==='string'&&/^media\/[a-f0-9]{24}\.bin$/.test(p);const okPhoto=okMedia;
 const okKey=k=>typeof k==='string'&&/^[A-Za-z0-9+/=]{40,48}$/.test(k);
 const list=()=>TR.filter(t=>rec.trips.includes(t.id));
-const stats=()=>{const l=list();const ks=l.map(t=>km(BOG,t.ll));return {l,n:l.length,countries:[...new Set(l.map(t=>t.country))],since:l.length?Math.min(...l.map(t=>t.year)):'—',total:ks.reduce((a,b)=>a+2*b,0),far:l.length?l[ks.indexOf(Math.max(...ks))]:null,farKm:Math.max(0,...ks)}};
+const stats=()=>{const l=list();const ks=l.map(t=>km(BOG,t.ll));const G={};l.forEach(t=>{const k=t.g||t.id;(G[k]=G[k]||[]).push(t)});let total=0;for(const k in G){let p=BOG;for(const t of G[k]){total+=km(p,t.ll);p=t.ll}total+=km(p,BOG)}return {l,n:l.length,trips:Object.keys(G).length,countries:[...new Set(l.map(t=>t.country))],since:l.length?Math.min(...l.map(t=>t.year)):'—',total,far:l.length?l[ks.indexOf(Math.max(...ks))]:null,farKm:Math.max(0,...ks)}};
 
 /* ---------- entrada con cédula ---------- */
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -320,8 +328,8 @@ function build(S){
   wrapT('Esta es tu historia como Viajera WO',W/2,1190,'400 54px Calendula, sans-serif',C.tofu,980,70,eo(cl(t,1100,1900)));
   T('Expansion, Designed for Women',W/2,1720,'italic 400 44px Calendula, serif',C.yel,'center',eo(cl(t,1500,2300))*.9);}});
  K.push({d:3800+n*220,c:C.vio,f:t=>{bg(C.yel);T(n===1?'Has viajado':'Has viajado',W/2,400,'400 60px Calendula, sans-serif',C.dk,'center',eo(cl(t,0,500)));
-  const v=Math.round(n*eo(cl(t,200,1100)));T(String(v),W/2,860,'800 460px Aquavit, serif',C.vio);
-  T(n===1?'vez con WO':'veces con WO',W/2,990,'italic 400 84px Calendula, serif',C.dk,'center',eo(cl(t,700,1300)));
+  const v=Math.round(S.trips*eo(cl(t,200,1100)));T(String(v),W/2,860,'800 460px Aquavit, serif',C.vio);
+  T(S.trips===1?'vez con WO':'veces con WO',W/2,990,'italic 400 84px Calendula, serif',C.dk,'center',eo(cl(t,700,1300)));
   const r1=n>4?Math.ceil(n/2):n,sz=n>4?250:Math.min(330,920/Math.max(1,n));S.l.forEach((tr,k)=>{const q=cl(t,1000+k*220,1400+k*220);if(q<=0)return;const row=k<r1?0:1,inR=row?n-r1:r1,c=row?k-r1:k,o=c-(inR-1)/2;stampAt(tr,W/2+o*(sz*.95),(n>4?1300:1430)+row*290+Math.abs(o)*14,sz,o*6,eo(q),1+.7*(1-eo(q)))});foot(C.dk)}});
  if(LAND){const D0=1200,DT=1700,DE=1800;K.push({d:D0+n*DT+DE,c:C.tofu,f:t=>globe(t,S,D0,DT)})}
  K.push({d:4200,c:C.vio,f:t=>{bg(C.tofu);T('Recorriste',W/2,430,'400 62px Calendula, sans-serif',C.dk,'center',eo(cl(t,0,500)));
@@ -347,7 +355,7 @@ function build(S){
   initials(W/2,420,130);fitT(rec.name.trim()||'Viajera WO',W/2,630,64,'700','Calendula, sans-serif',C.dk,900,a);
   T(`Miembro desde ${S.since}`,W/2,690,'400 38px Calendula, sans-serif',C.dk,'center',.8*a);
   const cols=3,sz=270,rows=Math.ceil(n/cols);S.l.forEach((tr,k)=>{const r=Math.floor(k/cols),inRow=Math.min(cols,n-r*cols),c=k%cols;const x=W/2+(c-(inRow-1)/2)*300,y=880+r*(rows>2?250:290);const q=cl(t,400+k*150,800+k*150);if(q>0)stampAt(tr,x,y,sz,rot(tr.id).r,eo(q),1+.6*(1-eo(q)))});
-  const st=[[String(n),n===1?'viaje':'viajes'],[String(S.countries.length),S.countries.length===1?'país':'países'],[fmt(S.total),'km']];
+  const st=[[String(S.trips),S.trips===1?'viaje':'viajes'],[String(S.countries.length),S.countries.length===1?'país':'países'],[fmt(S.total),'km']];
   st.forEach((s,i)=>{const x=W/2+(i-1)*320,q=eo(cl(t,1400+i*150,1900+i*150));T(s[0],x,1690,'700 78px Aquavit, serif',C.vio,'center',q);T(s[1],x,1746,'400 36px Calendula, sans-serif',C.dk,'center',q)});
   T('Pasaporte WO · @wo.travelclub',W/2,1850,'600 36px Calendula, sans-serif',C.vio,'center',eo(cl(t,1800,2400)))}});
  K.push({d:5600,c:C.yel,f:t=>{bg(C.vio);const a=eo(cl(t,0,900));
@@ -361,12 +369,12 @@ function build(S){
   T('Expansion, Designed for Women',W/2,1848,'italic 400 38px Calendula, serif',C.yel,'center',.85*eo(cl(t,3000,3600)))}});
  return K;
 }
-const OFF={'Guatemala':[-24,-14,'right'],'La Guajira':[24,-16,'left'],'Cerros de Mavicure':[26,14,'left'],'Islandia':[0,-30,'center'],'Suiza':[-22,-26,'right']};
+const OFF={'Guatemala':[-24,-14,'right'],'La Guajira':[24,-16,'left'],'Cerros de Mavicure':[26,14,'left'],'Islandia':[0,-30,'center'],'Suiza':[-22,-26,'right'],'Toscana':[24,26,'left']};
 function LBL(s,x,y,al,sz,col){cx.save();cx.font=`700 ${sz}px Calendula, sans-serif`;cx.textAlign=al;cx.lineJoin='round';cx.lineWidth=9;cx.strokeStyle=C.deep;cx.strokeText(s,x,y);cx.fillStyle=col;cx.fillText(s,x,y);cx.restore()}
 function globe(t,S,D0,DT){
  bg(C.deep);cx.fillStyle='rgba(235,235,215,.55)';for(let i=0;i<70;i++){const x=(i*397)%W,y=(i*911)%H,r=(i%3)+1;cx.globalAlpha=.25+.35*Math.abs(Math.sin(performance.now()/900+i));cx.fillRect(x,y,r,r)}cx.globalAlpha=1;const l=S.l,n=l.length,R=430,Y=990;
  const k=Math.min(n-1,Math.floor((t-D0)/DT)),pk=t<D0?-1:k,lt=t-D0-Math.max(0,k)*DT;
- const ctr=(i)=>i<0?BOG:d3.geoInterpolate(BOG,l[i].ll)(.5);
+ const FR=i=>(i>0&&l[i].g&&l[i-1].g===l[i].g)?l[i-1]:null;const from=i=>FR(i)?FR(i).ll:BOG;const ctr=(i)=>i<0?BOG:d3.geoInterpolate(from(i),l[i].ll)(.5);
  let c;if(t<D0){c=d3.geoInterpolate([-120,20],BOG)(eo(cl(t,0,D0)))}else if(t<D0+n*DT){c=d3.geoInterpolate(ctr(k-1),ctr(k))(eo(cl(lt,0,900)))}else{const all=d3.geoCentroid({type:'MultiPoint',coordinates:[BOG,...l.map(x=>x.ll)]});c=d3.geoInterpolate(ctr(n-1),all)(eo(cl(t-D0-n*DT,0,1000)))}
  const pr=d3.geoOrthographic().scale(R).translate([W/2,Y]).rotate([-c[0],-c[1]]).clipAngle(90),pa=d3.geoPath(pr,cx);
  const gl=cx.createRadialGradient(W/2-140,Y-160,40,W/2,Y,R);gl.addColorStop(0,'#3d1470');gl.addColorStop(1,'#220845');
@@ -376,15 +384,15 @@ function globe(t,S,D0,DT){
  cx.beginPath();pa({type:'Sphere'});cx.strokeStyle=C.vio;cx.lineWidth=5;cx.stroke();
  const vis=p=>d3.geoDistance(p,c)<Math.PI/2-.02;
  cx.lineCap='round';
- for(let i=0;i<=Math.min(pk,n-1);i++){const p=i<k||t>=D0+n*DT?1:eo(cl(lt,250,1150));const ip=d3.geoInterpolate(BOG,l[i].ll),pts=d3.range(0,p+1e-6,p/48||1).map(ip);
+ for(let i=0;i<=Math.min(pk,n-1);i++){const p=i<k||t>=D0+n*DT?1:eo(cl(lt,250,1150));const ip=d3.geoInterpolate(from(i),l[i].ll),pts=d3.range(0,p+1e-6,p/48||1).map(ip);
   cx.beginPath();pa({type:'LineString',coordinates:pts});cx.strokeStyle=C.org;cx.lineWidth=7;cx.stroke();
   if(p>=1&&vis(l[i].ll)){const q=pr(l[i].ll);cx.beginPath();cx.arc(q[0],q[1],14,0,Math.PI*2);cx.fillStyle=C.yel;cx.fill();cx.lineWidth=4;cx.strokeStyle=C.deep;cx.stroke()}}
  if(vis(BOG)){const q=pr(BOG);cx.beginPath();cx.arc(q[0],q[1],10,0,Math.PI*2);cx.fillStyle=C.org;cx.fill();const nd=l.reduce((m,x)=>!m||km(BOG,x.ll)<km(BOG,m.ll)?x:m,null),east=!nd||nd.ll[0]>=BOG[0];LBL(ORN,q[0]+(east?-18:18),q[1]+40,east?'right':'left',30,C.tofu)}
- const seen=new Set();for(let i=0;i<=Math.min(pk,n-1);i++){const tr=l[i];if(seen.has(tr.place)||!vis(tr.ll)||(i===k&&lt<1150&&t<D0+n*DT))continue;seen.add(tr.place);const q=pr(tr.ll),o=km(BOG,tr.ll)<2500?(tr.ll[0]>=BOG[0]?[24,-14,'left']:[-24,-14,'right']):(OFF[tr.place]||[0,-30,'center']);LBL(tr.place==='Cerros de Mavicure'?'Mavicure':tr.place,q[0]+o[0],q[1]+o[1],o[2],34,C.yel)}
+ const seen=new Set();for(let i=0;i<=Math.min(pk,n-1);i++){const tr=l[i];if(seen.has(tr.place)||!vis(tr.ll)||(i===k&&lt<1150&&t<D0+n*DT))continue;seen.add(tr.place);const q=pr(tr.ll),o=km(BOG,tr.ll)<2500?(tr.ll[0]>=BOG[0]?[24,-14,'left']:[-24,-14,'right']):(OFF[tr.place]||[0,-30,'center']);LBL(tr.place==='Cerros de Mavicure'?'Mavicure':tr.place==='Toscana'?'Italia':tr.place,q[0]+o[0],q[1]+o[1],o[2],34,C.yel)}
  T('Tu mapa WO',W/2,250,'700 92px Aquavit, serif',C.tofu);
  if(t<D0)T(`Despegamos desde ${ORN}`,W/2,1640,'400 52px Calendula, sans-serif',C.tofu,'center',eo(cl(t,200,800)));
- else if(t<D0+n*DT){const tr=l[k],a=eo(cl(lt,900,1300));fitT(`${tr.place} ${tr.year}`,W/2,1640,96,'700','Aquavit, serif',C.yel,940,a);T(`${fmt(km(BOG,tr.ll))} km desde ${ORN}`,W/2,1720,'400 44px Calendula, sans-serif',C.tofu,'center',a)}
- else{const a=eo(cl(t-D0-n*DT,300,900));T(`${S.countries.length} ${S.countries.length===1?'país':'países'} · ${n} ${n===1?'viaje':'viajes'}`,W/2,1660,'700 80px Aquavit, serif',C.yel,'center',a)}
+ else if(t<D0+n*DT){const tr=l[k],a=eo(cl(lt,900,1300));fitT(`${tr.place==='Toscana'?'Toscana, Italia':tr.place} ${tr.year}`,W/2,1640,96,'700','Aquavit, serif',C.yel,940,a);T(`${fmt(km(from(k),tr.ll))} km desde ${FR(k)?FR(k).country:ORN}`,W/2,1720,'400 44px Calendula, sans-serif',C.tofu,'center',a)}
+ else{const a=eo(cl(t-D0-n*DT,300,900));T(`${S.countries.length} ${S.countries.length===1?'país':'países'} · ${S.trips} ${S.trips===1?'viaje':'viajes'}`,W/2,1660,'700 80px Aquavit, serif',C.yel,'center',a)}
  foot(C.tofu);
 }
 function frame(now){if(PAUSED){raf=requestAnimationFrame(frame);return}const c=cards[cur];let t=now-t0;if(t>=c.d){if(cur<cards.length-1){cur++;t0=now;t=0}else{t=c.d;if(recState&&!recState.done){recState.done=true;setTimeout(()=>recState&&recState.mr.stop(),400)}}}
@@ -397,7 +405,7 @@ document.addEventListener('keydown',e=>{if($('story').hidden||recState)return;if
 const slugN=()=>(rec.name.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'viajera');
 const IG='https://www.instagram.com/wo.travelclub/';
 const IG_CAL='https://www.instagram.com/p/Dgk_DWXEeAf/?img_index=5';
-const MSGT=()=>{const S=stats();return `Soy Viajera WO 💜 Llevo ${S.n} ${S.n===1?'viaje':'viajes'} y ${fmt(S.total)} km recorridos con WO Travel Club. ¿Te animas a viajar conmigo en 2027? ${IG}`};
+const MSGT=()=>{const S=stats();return `Soy Viajera WO 💜 Llevo ${S.trips} ${S.trips===1?'viaje':'viajes'} y ${fmt(S.total)} km recorridos con WO Travel Club. ¿Te animas a viajar conmigo en 2027? ${IG}`};
 if(IG_CAL){$('cal').href=IG_CAL;$('o-ig').href=IG_CAL}
 function dataBlob(){const u=cv.toDataURL('image/png'),bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:'image/png'})}
 async function media(path,k,type){const r=await fetch(path);if(!r.ok)throw new Error('media');const b=new Uint8Array(await r.arrayBuffer());const key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);return new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))],{type})}
